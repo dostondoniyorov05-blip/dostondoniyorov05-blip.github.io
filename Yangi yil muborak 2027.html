@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yangi yil muborak 2027</title>
+<meta name="claude:search" content="Yangi yil tabrik sahifasi: 2027-yilgacha sanoq, yog‘ayotgan qor va bosilganda tilak chiqaradigan tugma. New Year 2027 greeting and countdown page.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:#0b2b2a;color:#f4f7f5;font:18px/1.6 Georgia,serif;text-align:center;overflow-x:hidden}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px}
+h1{font-size:clamp(38px,11vw,72px);line-height:1.15;color:#ffcf5c;font-weight:400}
+#t{display:flex;gap:10px}
+#t div{border:1px solid #ffffff44;border-radius:12px;padding:10px 0;width:70px;font:14px sans-serif}
+#t b{display:block;font:32px Georgia,serif;font-variant-numeric:tabular-nums}
+button{font:inherit;background:#ffcf5c;color:#1c1400;border:0;border-radius:40px;padding:14px 30px;cursor:pointer}
+#w{min-height:3.4em;max-width:420px;font-style:italic}
+i{position:fixed;top:-20px;border-radius:50%;background:#fff;pointer-events:none;animation:f linear infinite}
+i.s{background:#ffcf5c;top:auto;width:7px;height:7px;animation:b 1.2s ease-out forwards}
+@keyframes f{to{transform:translate(30px,110vh)}}
+@keyframes b{to{transform:translate(var(--x),var(--y));opacity:0}}
+@media(prefers-reduced-motion:reduce){i{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h">Yangi yil<br>yaqin!</h1>
+<div id="t"></div>
+<p id="w" aria-live="polite">Tugmani bosing, sizga tilagim bor.</p>
+<button id="btn">Tilakni ochish</button>
+<p>Ezgu niyat bilan, Doniyorov Doston</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),end=new Date(2027,0,1);
+function tick(){const s=Math.floor((end-new Date())/1000);
+if(s<=0){$('h').innerHTML='Yangi 2027-yil<br>muborak!';$('t').hidden=true;return}
+$('t').innerHTML=[[s/86400,'kun'],[s/3600%24,'soat'],[s/60%60,'daqiqa'],[s%60,'soniya']].map(([v,n])=>`<div><b>${Math.floor(v)}</b>${n}</div>`).join('')}
+tick();setInterval(tick,1000);
+for(let n=0;n<40;n++){const i=document.createElement('i'),z=3+n%4*2;i.style.cssText=`left:${n*37%100}%;width:${z}px;height:${z}px;opacity:${.3+n%5*.12};animation-duration:${8+n%7*2}s;animation-delay:-${n*.6}s`;document.body.append(i)}
+const W=['Yangi yilda orzularingiz ro‘yxati qisqarsin, chunki ko‘pi ushalsin.','Uyingizda tinchlik, dasturxoningizda baraka, qalbingizda xotirjamlik bo‘lsin.','Yaqinlaringiz doim yoningizda va sog‘-omon bo‘lsin.','Boshlagan ishingiz oxiriga yetsin, mehnatingiz qadr topsin.','Bu yil sizga kutilmagan quvonchlar olib kelsin.'];
+let k=0;
+$('btn').onclick=e=>{$('w').textContent=W[k++%W.length];$('btn').textContent='Yana bir tilak';
+const r=e.target.getBoundingClientRect();
+for(let n=0;n<24;n++){const i=document.createElement('i');i.className='s';i.style.cssText=`left:${r.x+r.width/2}px;top:${r.y}px;--x:${Math.cos(n/24*6.28)*140}px;--y:${Math.sin(n/24*6.28)*140}px`;document.body.append(i);setTimeout(()=>i.remove(),1300)}};
+</script>
+</body>
+</html>
